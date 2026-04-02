@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ergo Token Radar</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="stars"></div>
+
+  <header>
+    <div class="logo">
+      <span class="logo-icon">&#9673;</span>
+      <span>ERGO TOKEN RADAR</span>
+    </div>
+    <p class="tagline">Scan your wallet. Decode your token DNA.</p>
+  </header>
+
+  <main>
+    <section class="input-section">
+      <div class="input-wrap">
+        <input
+          type="text"
+          id="walletInput"
+          placeholder="Enter Ergo wallet address (9...)"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button id="scanBtn">SCAN</button>
+      </div>
+      <p class="hint">Powered by Ergo Explorer API — no wallet connection required</p>
+    </section>
+
+    <section id="results" class="hidden">
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-label">ERG Balance</div>
+          <div class="stat-value" id="ergBalance">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Token Types</div>
+          <div class="stat-value" id="tokenCount">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Diversity Score</div>
+          <div class="stat-value" id="diversityScore">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Whale Factor</div>
+          <div class="stat-value" id="whaleFactor">—</div>
+        </div>
+      </div>
+
+      <div class="chart-oracle-row">
+        <div class="chart-wrap">
+          <canvas id="radarChart"></canvas>
+        </div>
+        <div class="oracle-card">
+          <div class="oracle-title">&#9885; TOKEN ORACLE READING &#9885;</div>
+          <div class="oracle-personality" id="personalityBadge">—</div>
+          <div class="oracle-text" id="oracleText">Scanning the blockchain ether...</div>
+          <div class="oracle-tier" id="oracleTier"></div>
+        </div>
+      </div>
+
+      <div class="token-grid-wrap">
+        <h2 class="section-title">Token Holdings</h2>
+        <div class="token-grid" id="tokenGrid"></div>
+      </div>
+    </section>
+
+    <div id="loadingMsg" class="hidden loading-msg">
+      <div class="spinner"></div>
+      <span>Scanning the Ergo blockchain...</span>
+    </div>
+    <div id="errorMsg" class="hidden error-msg"></div>
+  </main>
+
+  <footer>
+    <p>Data via <a href="https://api.ergoplatform.com" target="_blank">Ergo Explorer API</a> &mdash; Read-only. Open source.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
