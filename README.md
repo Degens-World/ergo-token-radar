@@ -1,5 +1,9 @@
 # Ergo Token Radar
 
+## Live Demo
+
+**[https://ad-ergo-token-radar-1775098131970.vercel.app](https://ad-ergo-token-radar-1775098131970.vercel.app)**
+
 > Scan your Ergo wallet. Decode your token DNA.
 
 A read-only, single-page web app that visualizes an Ergo wallet's complete token portfolio using live data from the Ergo Explorer API. Enter any Ergo wallet address and instantly see a polar area chart, diversity scores, whale classification, and an AI-style oracle reading of your token personality.
